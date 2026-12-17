@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted | CampusResolve</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 35px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        h1 {
+            color: #15803d;
+        }
+
+        .complaint-id {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #153b70;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="card">
+        <h1>Complaint Submitted Successfully!</h1>
+        <p>Your test complaint has been registered.</p>
+
+        <h3>Your Complaint ID</h3>
+        <div class="complaint-id">{{ complaint_id }}</div>
+
+        <p>Save this ID for reference. Complaint tracking will be added later.</p>
+
+        <a href="{% url 'home' %}">Return to Homepage</a>
+    </main>
+
+</body>
+</html>

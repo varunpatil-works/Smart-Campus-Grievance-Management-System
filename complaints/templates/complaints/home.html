@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusResolve | Student Grievance Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+        }
+
+        header {
+            background: #153b70;
+            color: white;
+            padding: 28px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #153b70;
+        }
+
+        .intro {
+            color: #526071;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #60a5fa;
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .notice {
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #153b70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusResolve</h1>
+    <p>Smart Campus Grievance Management System</p>
+</header>
+
+<main class="container">
+
+    <h2>Register a Complaint</h2>
+
+    <p class="intro">
+        Your voice matters. Help us improve our campus by
+        reporting issues that need attention.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="notice" role="alert">
+                <strong>Please correct these errors:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <label for="{{ form.name.id_for_label }}">
+            Complainant Name *
+        </label>
+        {{ form.name }}
+
+        <label for="{{ form.email.id_for_label }}">
+            Email Address *
+        </label>
+        {{ form.email }}
+
+        <label for="{{ form.department.id_for_label }}">
+            Department *
+        </label>
+        {{ form.department }}
+
+        <label for="{{ form.category.id_for_label }}">
+            Complaint Category *
+        </label>
+        {{ form.category }}
+
+        <label for="{{ form.description.id_for_label }}">
+            Complaint Description *
+        </label>
+        {{ form.description }}
+
+        <label for="images">
+            Upload Supporting Images (Optional)
+        </label>
+        <input
+            type="file"
+            id="images"
+            name="images"
+            accept=".jpg,.jpeg,.png,.webp"
+            multiple
+        >
+
+        <p class="intro">
+            Maximum 3 images, 5 MB per image.
+        </p>
+
+        <div class="notice">
+            Development testing only. Do not submit real personal
+            information or sensitive complaints.
+        </div>
+
+        <button type="submit">
+            Submit Complaint
+        </button>
+    </form>
+
+</main>
+
+<footer>
+    CampusResolve | Student Grievance Portal
+</footer>
+
+</body>
+</html>
