@@ -1,3 +1,10 @@
+from datetime import timedelta
+
+from django.conf import settings
+from django.utils import timezone
+from .routing import get_assigned_authority
+from django.db import transaction
+from .notifications import send_complaint_notification
 from django import forms
 from django.shortcuts import render, redirect
 
@@ -46,13 +53,30 @@ def home(request):
 
         if form.is_valid():
 
-            complaint = form.save()
+            complaint = form.save(commit=False)
+
+            # Automatically assign the responsible authority
+            complaint.assigned_to = get_assigned_authority(
+                complaint
+            )
+
+            # Set the acknowledgement deadline
+            complaint.acknowledgement_due_at = (
+                timezone.now()
+                + timedelta(hours=settings.CAMPUS_ACKNOWLEDGEMENT_HOURS)
+            )
+
+            complaint.save()
 
             for image in images:
                 ComplaintImage.objects.create(
                     complaint=complaint,
                     image=image
                 )
+
+            transaction.on_commit(
+                lambda: send_complaint_notification(complaint)
+            )
 
             request.session["submitted_complaint_id"] = str(
                 complaint.complaint_id

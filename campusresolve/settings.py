@@ -130,3 +130,89 @@ MAILERS = {
 
 MEDIA_ROOT = BASE_DIR / "private_uploads"
 MEDIA_URL = "/media/"
+# CampusResolve email settings
+# Development mode: emails appear in the terminal.
+
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    }
+}
+
+DEFAULT_FROM_EMAIL = "CampusResolve <noreply@example.com>"
+
+# Temporary notification destination for local testing
+CAMPUS_NOTIFICATION_EMAIL = "1karnatakaaaoc@gmail.com"
+
+# CampusResolve complaint routing configuration
+# Development addresses only. Not real college contacts.
+
+CAMPUS_AUTHORITIES = {
+
+    "hostel": {
+        "role": "Hostel Superintendent",
+        "email": "hostel@example.invalid",
+    },
+
+    "canteen": {
+        "role": "Canteen Management",
+        "email": "canteen@example.invalid",
+    },
+
+    "infrastructure": {
+        "role": "Maintenance Department",
+        "email": "maintenance@example.invalid",
+    },
+
+    "library": {
+        "role": "Librarian",
+        "email": "library@example.invalid",
+    },
+
+    "transport": {
+        "role": "Transport Officer",
+        "email": "transport@example.invalid",
+    },
+
+    "other": {
+        "role": "Grievance Cell",
+        "email": "grievance@example.invalid",
+    },
+}
+
+
+CAMPUS_ACADEMIC_AUTHORITIES = {
+
+    "CSE": "cse-hod@example.invalid",
+    "ISE": "ise-hod@example.invalid",
+    "ECE": "ece-hod@example.invalid",
+    "ME": "mechanical-hod@example.invalid",
+    "CE": "civil-hod@example.invalid",
+}
+# Authority account routing
+# Development accounts only
+
+CAMPUS_AUTHORITY_USERS = {
+    "hostel": "hostel_superintendent_demo",
+    "canteen": "canteen_manager_demo",
+    "infrastructure": "maintenance_demo",
+    "library": "librarian_demo",
+    "transport": "transport_demo",
+    "other": "grievance_officer_demo",
+}
+
+CAMPUS_ACADEMIC_USERS = {
+    "CSE": "cse_hod_demo",
+    "ISE": "ise_hod_demo",
+    "ECE": "ece_hod_demo",
+    "ME": "mechanical_hod_demo",
+    "CE": "civil_hod_demo",
+}
+# Development escalation policy
+CAMPUS_ACKNOWLEDGEMENT_HOURS = 24
+# Development escalation authority
+CAMPUS_ESCALATION_USERNAME = "principal_demo"
+# CampusResolve escalation notification settings
+# Development email only
+
+CAMPUS_ESCALATION_EMAIL = "principal@example.invalid"

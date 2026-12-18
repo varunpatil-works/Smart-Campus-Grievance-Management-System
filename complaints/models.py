@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.db import models
 
 
@@ -60,6 +61,36 @@ class Complaint(models.Model):
         choices=STATUS_CHOICES,
         default="pending"
     )
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assigned_complaints"
+    )
+
+    # Authority acknowledgement deadline
+    acknowledgement_due_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    # Number of escalation levels completed
+    escalation_level = models.PositiveSmallIntegerField(
+        default=0
+    )
+
+    # Most recent escalation timestamp
+    last_escalated_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    # When an authority acknowledged the complaint
+    acknowledged_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -88,3 +119,30 @@ class ComplaintImage(models.Model):
 
     def __str__(self):
         return f"Image for {self.complaint.complaint_id}"
+
+class ComplaintReply(models.Model):
+
+    complaint = models.ForeignKey(
+        Complaint,
+        on_delete=models.CASCADE,
+        related_name="replies"
+    )
+
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True
+    )
+
+    message = models.TextField()
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"Reply to {self.complaint.complaint_id}"
