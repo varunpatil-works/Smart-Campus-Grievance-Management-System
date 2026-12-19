@@ -141,6 +141,12 @@
         <form method="POST">
             {% csrf_token %}
 
+            {% if form.errors %}
+                <div class="notice" role="alert">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
             <label for="complaint_id">
                 Complaint ID
             </label>

@@ -1,4 +1,5 @@
 from django import forms
+
 from .models import Complaint
 
 
@@ -27,7 +28,6 @@ class ComplaintForm(forms.ModelForm):
                 "rows": 5
             }),
         }
-        from django import forms
 
 
 class ComplaintTrackingForm(forms.Form):
@@ -75,3 +75,13 @@ class ComplaintOTPForm(forms.Form):
             )
 
         return code
+
+
+class StudentFollowUpForm(forms.Form):
+
+    message = forms.CharField(
+        label="Your message",
+        min_length=5,
+        max_length=2000,
+        widget=forms.Textarea(attrs={"rows": 4}),
+    )

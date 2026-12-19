@@ -27,8 +27,12 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
 
-        h1 {
+        h1, h2 {
             color: #153b70;
+        }
+
+        h2 {
+            margin-top: 35px;
         }
 
         .info {
@@ -50,6 +54,81 @@
             color: #1e40af;
             border-radius: 20px;
             font-weight: bold;
+        }
+
+        .reply {
+            padding: 14px;
+            margin: 12px 0;
+            background: #f8fafc;
+            border-left: 4px solid #153b70;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .reply.student {
+            background: #eff6ff;
+            border-left-color: #2563eb;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .muted {
+            color: #64748b;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .error ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid #60a5fa;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            background: #153b70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2563eb;
         }
 
         a {
@@ -74,19 +153,17 @@
 
     <div class="info">
         <span class="label">Status:</span>
-        <span class="status">
-            {{ complaint.get_status_display }}
-        </span>
+        <span class="status">{{ complaint.get_status_display }}</span>
     </div>
 
     <div class="info">
         <span class="label">Department:</span>
-        {{ complaint.department }}
+        {{ complaint.get_department_display }}
     </div>
 
     <div class="info">
         <span class="label">Category:</span>
-        {{ complaint.category }}
+        {{ complaint.get_category_display }}
     </div>
 
     <div class="info">
@@ -95,12 +172,56 @@
     </div>
 
     <div class="info">
+        <span class="label">Acknowledged:</span>
+        {% if complaint.acknowledged_at %}
+            {{ complaint.acknowledged_at|date:"d M Y, H:i" }}
+        {% else %}
+            Not yet
+        {% endif %}
+    </div>
+
+    <div class="info">
         <span class="label">Escalation Level:</span>
         {{ complaint.escalation_level }}
     </div>
 
+    <h2>Conversation</h2>
+
+    {% for reply in replies %}
+        <div class="reply{% if reply.from_student %} student{% endif %}">
+            <div class="meta">
+                {% if reply.from_student %}You{% else %}Authority{% endif %}
+                &middot; {{ reply.created_at|date:"d M Y, H:i" }}
+            </div>
+            {{ reply.message|linebreaksbr }}
+        </div>
+    {% empty %}
+        <p class="muted">
+            No replies yet. The authority's response will appear here.
+        </p>
+    {% endfor %}
+
+    <h2>Send a follow-up</h2>
+
+    {% if form.errors %}
+        <div class="error" role="alert">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="{{ form.message.id_for_label }}">
+            Your message
+        </label>
+        {{ form.message }}
+
+        <button type="submit">Send Message</button>
+    </form>
+
     <a href="{% url 'track_complaint' %}">
-        ← Back to Tracking
+        &larr; Back to Tracking
     </a>
 
 </div>

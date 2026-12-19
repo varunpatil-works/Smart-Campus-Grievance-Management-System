@@ -123,6 +123,7 @@ class ComplaintImage(models.Model):
     def __str__(self):
         return f"Image for {self.complaint.complaint_id}"
 
+
 class ComplaintReply(models.Model):
 
     complaint = models.ForeignKey(
@@ -139,6 +140,8 @@ class ComplaintReply(models.Model):
     )
 
     message = models.TextField()
+
+    from_student = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(
         auto_now_add=True

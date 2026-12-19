@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils import timezone
 
 from .models import (
     Complaint,
@@ -21,11 +22,13 @@ class ComplaintReplyInline(admin.StackedInline):
     fields = [
         "message",
         "author",
+        "from_student",
         "created_at",
     ]
 
     readonly_fields = [
         "author",
+        "from_student",
         "created_at",
     ]
 
@@ -36,23 +39,24 @@ class ComplaintReplyInline(admin.StackedInline):
 class ComplaintAdmin(admin.ModelAdmin):
 
     list_display = [
-    "complaint_id",
-    "name",
-    "department",
-    "category",
-    "status",
-    "assigned_to",
-    "acknowledgement_due_at",
-    "escalation_level",
-    "created_at",
-]
+        "complaint_id",
+        "name",
+        "department",
+        "category",
+        "status",
+        "assigned_to",
+        "acknowledgement_due_at",
+        "acknowledged_at",
+        "escalation_level",
+        "created_at",
+    ]
 
     list_filter = [
-    "status",
-    "department",
-    "category",
-    "assigned_to",
-    "created_at",
+        "status",
+        "department",
+        "category",
+        "assigned_to",
+        "created_at",
     ]
 
     search_fields = [
@@ -66,7 +70,6 @@ class ComplaintAdmin(admin.ModelAdmin):
         "complaint_id",
         "created_at",
         "updated_at",
-        
     ]
 
     inlines = [
@@ -78,20 +81,54 @@ class ComplaintAdmin(admin.ModelAdmin):
 
     list_per_page = 20
 
+    def save_model(self, request, obj, form, change):
+
+        # The assigned authority moving a complaint out of
+        # "pending" counts as acknowledging it.
+        if (
+            change
+            and "status" in form.changed_data
+            and obj.status in ("acknowledged", "in_progress", "resolved")
+            and obj.acknowledged_at is None
+            and obj.assigned_to_id == request.user.pk
+        ):
+            obj.acknowledged_at = timezone.now()
+
+        super().save_model(request, obj, form, change)
+
     def save_formset(self, request, form, formset, change):
 
         if formset.model is ComplaintReply:
 
             instances = formset.save(commit=False)
+            complaint = form.instance
+            authority_replied = False
 
             for instance in instances:
 
                 if instance.pk is None:
                     instance.author = request.user
+                    instance.from_student = False
+
+                    if complaint.assigned_to_id == request.user.pk:
+                        authority_replied = True
 
                 instance.save()
 
             formset.save_m2m()
+
+            # A reply from the assigned authority acknowledges
+            # the complaint.
+            if authority_replied:
+                Complaint.objects.filter(
+                    pk=complaint.pk,
+                    acknowledged_at__isnull=True,
+                ).update(acknowledged_at=timezone.now())
+
+                Complaint.objects.filter(
+                    pk=complaint.pk,
+                    status="pending",
+                ).update(status="acknowledged")
 
         else:
             super().save_formset(

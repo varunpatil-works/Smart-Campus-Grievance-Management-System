@@ -118,3 +118,54 @@ This is an automated development notification.
             settings.CAMPUS_ESCALATION_EMAIL
         ],
     )
+def send_student_followup_notification(reply):
+
+    import logging
+
+    from django.conf import settings
+    from django.core.mail import send_mail
+
+    complaint = reply.complaint
+    authority = complaint.assigned_to
+
+    if authority is None or not authority.email:
+        logging.getLogger(__name__).warning(
+            "Assigned authority has no email address; "
+            "follow-up notification not sent."
+        )
+        return
+
+    subject = (
+        f"CampusResolve: New student follow-up on "
+        f"{complaint.complaint_id}"
+    )
+
+    message = f"""
+CAMPUSRESOLVE - STUDENT FOLLOW-UP
+
+A student has sent a follow-up message on a
+complaint assigned to you.
+
+Complaint ID:
+{complaint.complaint_id}
+
+Department:
+{complaint.get_department_display()}
+
+Category:
+{complaint.get_category_display()}
+
+Current Status:
+{complaint.get_status_display()}
+
+Please log in to CampusResolve to read and reply.
+
+This is an automated development notification.
+"""
+
+    send_mail(
+        subject=subject,
+        message=message,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[authority.email],
+    )
