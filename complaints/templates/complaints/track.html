@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint | CampusResolve</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+        }
+
+        header {
+            background: #153b70;
+            color: white;
+            text-align: center;
+            padding: 28px 16px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #153b70;
+            margin-top: 0;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #60a5fa;
+        }
+
+        .notice {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #153b70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: #2563eb;
+        }
+
+        .send-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #153b70;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusResolve</h1>
+        <p>Student Grievance Tracking Portal</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Track Your Complaint</h2>
+
+        <p>
+            Enter your complaint reference number and
+            registered email address.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="complaint_id">
+                Complaint ID
+            </label>
+
+            <input
+                type="text"
+                id="complaint_id"
+                name="complaint_id"
+                placeholder="Enter your complaint ID"
+                value="{{ form.complaint_id.value|default_if_none:'' }}"
+                required
+            >
+
+            <label for="email">
+                Registered Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your registered email"
+                value="{{ form.email.value|default_if_none:'' }}"
+                required
+            >
+
+            <div class="notice">
+                <strong>Privacy protection:</strong>
+                Complaint tracking requires email verification
+                before private information can be displayed.
+            </div>
+
+            <button type="submit" class="send-btn">
+                Send Verification Code
+            </button>
+
+        </form>
+
+        <a href="{% url 'home' %}">
+            ← Return to Homepage
+        </a>
+
+    </main>
+
+</body>
+</html>

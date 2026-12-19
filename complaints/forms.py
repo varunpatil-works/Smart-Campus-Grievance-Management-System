@@ -27,3 +27,51 @@ class ComplaintForm(forms.ModelForm):
                 "rows": 5
             }),
         }
+        from django import forms
+
+
+class ComplaintTrackingForm(forms.Form):
+    complaint_id = forms.UUIDField(
+        label="Complaint ID",
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Enter your complaint ID",
+                "class": "form-control",
+            }
+        ),
+    )
+
+    email = forms.EmailField(
+        label="Registered Email Address",
+        widget=forms.EmailInput(
+            attrs={
+                "placeholder": "Enter your registered email",
+                "class": "form-control",
+            }
+        ),
+    )
+
+
+class ComplaintOTPForm(forms.Form):
+    code = forms.CharField(
+        label="Verification Code",
+        min_length=6,
+        max_length=6,
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Enter six-digit code",
+                "inputmode": "numeric",
+                "autocomplete": "one-time-code",
+            }
+        ),
+    )
+
+    def clean_code(self):
+        code = self.cleaned_data["code"]
+
+        if not code.isdigit():
+            raise forms.ValidationError(
+                "Enter a valid six-digit verification code."
+            )
+
+        return code

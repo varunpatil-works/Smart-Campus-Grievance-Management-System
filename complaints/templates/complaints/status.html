@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Status | CampusResolve</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #153b70;
+        }
+
+        .info {
+            padding: 14px;
+            margin: 12px 0;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #153b70;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Complaint Tracking</h1>
+
+    <div class="info">
+        <span class="label">Complaint ID:</span>
+        {{ complaint.complaint_id }}
+    </div>
+
+    <div class="info">
+        <span class="label">Status:</span>
+        <span class="status">
+            {{ complaint.get_status_display }}
+        </span>
+    </div>
+
+    <div class="info">
+        <span class="label">Department:</span>
+        {{ complaint.department }}
+    </div>
+
+    <div class="info">
+        <span class="label">Category:</span>
+        {{ complaint.category }}
+    </div>
+
+    <div class="info">
+        <span class="label">Assigned Authority:</span>
+        {{ complaint.assigned_to|default:"Not assigned" }}
+    </div>
+
+    <div class="info">
+        <span class="label">Escalation Level:</span>
+        {{ complaint.escalation_level }}
+    </div>
+
+    <a href="{% url 'track_complaint' %}">
+        ← Back to Tracking
+    </a>
+
+</div>
+
+</body>
+</html>

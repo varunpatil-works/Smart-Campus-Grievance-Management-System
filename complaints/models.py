@@ -1,7 +1,10 @@
+from datetime import timedelta
 import uuid
 
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
+
 
 
 class Complaint(models.Model):
@@ -146,3 +149,42 @@ class ComplaintReply(models.Model):
 
     def __str__(self):
         return f"Reply to {self.complaint.complaint_id}"
+
+
+class ComplaintVerification(models.Model):
+
+    complaint = models.ForeignKey(
+        "Complaint",
+        on_delete=models.CASCADE,
+        related_name="verifications"
+    )
+
+    code_hash = models.CharField(
+        max_length=128
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    expires_at = models.DateTimeField()
+
+    attempts = models.PositiveIntegerField(
+        default=0
+    )
+
+    is_verified = models.BooleanField(
+        default=False
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def is_expired(self):
+        return timezone.now() >= self.expires_at
+
+    def attempts_remaining(self):
+        return max(0, 5 - self.attempts)
+
+    def __str__(self):
+        return f"Verification for {self.complaint.complaint_id}"
