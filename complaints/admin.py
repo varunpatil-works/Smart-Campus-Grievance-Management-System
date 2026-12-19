@@ -34,6 +34,11 @@ class ComplaintReplyInline(admin.StackedInline):
 
     can_delete = False
 
+    def has_change_permission(self, request, obj=None):
+        # Existing replies (including student messages) are
+        # read-only. New replies can still be added.
+        return False
+
 
 @admin.register(Complaint)
 class ComplaintAdmin(admin.ModelAdmin):
