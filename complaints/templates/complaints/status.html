@@ -1,5 +1,7 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,38 +15,92 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background: #f1f5f9;
             color: #172033;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        header {
+            background: linear-gradient(120deg, #12377e, #2563c7);
+            color: white;
+            padding: 20px;
         }
 
-        h1, h2 {
+        .header-inner {
+            max-width: 1000px;
+            margin: auto;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .header-inner span {
+            color: #bfdbfe;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #dbe3ef;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+        }
+
+        h1 {
             color: #153b70;
+            font-size: 27px;
+            margin: 0 0 8px;
         }
 
         h2 {
-            margin-top: 35px;
+            color: #153b70;
+            font-size: 20px;
+            margin: 0 0 20px;
         }
 
-        .info {
-            padding: 14px;
-            margin: 12px 0;
-            background: #f8fafc;
-            border-radius: 8px;
+        .subtitle {
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0 0 24px;
+            font-size: 14px;
         }
 
-        .label {
-            font-weight: bold;
-            color: #334155;
+        .complaint-id {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-id .label {
+            display: block;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .complaint-id .value {
+            color: #1746a2;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
         }
 
         .status {
@@ -53,60 +109,93 @@
             background: #dbeafe;
             color: #1e40af;
             border-radius: 20px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .info {
+            padding: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            min-width: 0;
+        }
+
+        .label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .value {
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
         }
 
         .reply {
-            padding: 14px;
-            margin: 12px 0;
+            padding: 16px;
+            margin: 14px 0;
             background: #f8fafc;
-            border-left: 4px solid #153b70;
-            border-radius: 8px;
-            line-height: 1.5;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #64748b;
+            border-radius: 9px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
         .reply.student {
             background: #eff6ff;
+            border-color: #dbeafe;
             border-left-color: #2563eb;
         }
 
         .meta {
-            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
             color: #64748b;
-            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .message-content {
+            color: #334155;
+            font-size: 14px;
         }
 
         .muted {
             color: #64748b;
-        }
-
-        .error {
-            background: #fef2f2;
-            color: #991b1b;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 12px;
             font-size: 14px;
-        }
-
-        .error ul {
-            margin: 0;
-            padding-left: 18px;
+            line-height: 1.6;
         }
 
         label {
             display: block;
-            font-weight: bold;
-            margin-bottom: 7px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #334155;
         }
 
         textarea {
             width: 100%;
-            min-height: 110px;
-            padding: 12px;
+            min-height: 125px;
+            padding: 13px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font: inherit;
+            font-size: 14px;
             resize: vertical;
         }
 
@@ -117,114 +206,297 @@
 
         button {
             width: 100%;
-            margin-top: 15px;
+            margin-top: 16px;
             padding: 14px;
-            background: #153b70;
+            background: #1746a2;
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
         }
 
         button:hover {
-            background: #2563eb;
+            background: #12377e;
         }
 
-        a {
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error p {
+            margin: 5px 0;
+        }
+
+        .field-error {
+            color: #b91c1c;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .back {
             display: inline-block;
-            margin-top: 25px;
-            color: #153b70;
+            margin: 5px 0 25px;
+            color: #1746a2;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 20px;
+            }
+
+            .panel {
+                padding: 21px 17px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .meta {
+                flex-direction: column;
+                gap: 5px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
-
-    <h1>Complaint Tracking</h1>
-
-    <div class="info">
-        <span class="label">Complaint ID:</span>
-        {{ complaint.complaint_id }}
+<header>
+    <div class="header-inner">
+        Campus<span>Resolve</span>
     </div>
+</header>
 
-    <div class="info">
-        <span class="label">Status:</span>
-        <span class="status">{{ complaint.get_status_display }}</span>
-    </div>
+<main class="container">
 
-    <div class="info">
-        <span class="label">Department:</span>
-        {{ complaint.get_department_display }}
-    </div>
+    <section class="panel">
 
-    <div class="info">
-        <span class="label">Category:</span>
-        {{ complaint.get_category_display }}
-    </div>
+        <h1>Complaint Tracking</h1>
 
-    <div class="info">
-        <span class="label">Assigned Authority:</span>
-        {{ complaint.assigned_to|default:"Not assigned" }}
-    </div>
-
-    <div class="info">
-        <span class="label">Acknowledged:</span>
-        {% if complaint.acknowledged_at %}
-            {{ complaint.acknowledged_at|date:"d M Y, H:i" }}
-        {% else %}
-            Not yet
-        {% endif %}
-    </div>
-
-    <div class="info">
-        <span class="label">Escalation Level:</span>
-        {{ complaint.escalation_level }}
-    </div>
-
-    <h2>Conversation</h2>
-
-    {% for reply in replies %}
-        <div class="reply{% if reply.from_student %} student{% endif %}">
-            <div class="meta">
-                {% if reply.from_student %}You{% else %}Authority{% endif %}
-                &middot; {{ reply.created_at|date:"d M Y, H:i" }}
-            </div>
-            {{ reply.message|linebreaksbr }}
-        </div>
-    {% empty %}
-        <p class="muted">
-            No replies yet. The authority's response will appear here.
+        <p class="subtitle">
+            View your complaint details, check its current status
+            and communicate with the responsible authority.
         </p>
-    {% endfor %}
 
-    <h2>Send a follow-up</h2>
-
-    {% if form.errors %}
-        <div class="error" role="alert">
-            {{ form.errors }}
+        <div class="complaint-id">
+            <span class="label">Complaint Reference ID</span>
+            <span class="value">{{ complaint.complaint_id }}</span>
         </div>
-    {% endif %}
 
-    <form method="POST">
-        {% csrf_token %}
+        <div class="status-row">
+            <strong>Current Status</strong>
+            <span class="status">
+                {{ complaint.get_status_display }}
+            </span>
+        </div>
 
-        <label for="{{ form.message.id_for_label }}">
-            Your message
-        </label>
-        {{ form.message }}
+        <div class="details-grid">
 
-        <button type="submit">Send Message</button>
-    </form>
+            <div class="info">
+                <span class="label">Department</span>
+                <span class="value">
+                    {{ complaint.get_department_display }}
+                </span>
+            </div>
 
-    <a href="{% url 'track_complaint' %}">
-        &larr; Back to Tracking
+            <div class="info">
+                <span class="label">Category</span>
+                <span class="value">
+                    {{ complaint.get_category_display }}
+                </span>
+            </div>
+
+            <div class="info">
+                <span class="label">Assigned Authority</span>
+                <span class="value">
+                    {{ complaint.assigned_to|default:"Not assigned" }}
+                </span>
+            </div>
+
+            <div class="info">
+                <span class="label">Acknowledged</span>
+                <span class="value">
+                    {% if complaint.acknowledged_at %}
+                        {{ complaint.acknowledged_at|date:"d M Y, H:i" }}
+                    {% else %}
+                        Not yet acknowledged
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="info">
+                <span class="label">Escalation Level</span>
+                <span class="value">
+                    {{ complaint.escalation_level }}
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Conversation History</h2>
+
+        {% for reply in replies %}
+
+            <div class="reply{% if reply.from_student %} student{% endif %}">
+
+                <div class="meta">
+                    <span>
+                        {% if reply.from_student %}
+                            Student
+                        {% else %}
+                            Authority
+                        {% endif %}
+                    </span>
+
+                    <span>
+                        {{ reply.created_at|date:"d M Y, H:i" }}
+                    </span>
+                </div>
+
+                <div class="message-content">
+                    {{ reply.message|linebreaksbr }}
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="muted">
+                No messages yet. Any response from the authority
+                will appear here.
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Send a Follow-up</h2>
+
+        <p class="subtitle">
+            Have additional information or need to clarify something?
+            Send a message regarding this complaint.
+        </p>
+
+        {% if form.non_field_errors %}
+            <div class="error" role="alert">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if form.message.errors %}
+            <div class="error" role="alert">
+                {% for error in form.message.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="{{ form.message.id_for_label }}">
+                Your Message
+            </label>
+
+            {{ form.message }}
+
+            <button type="submit">
+                Send Follow-up Message
+            </button>
+        </form>
+
+    </section>
+
+    <a href="{% url 'track_complaint' %}" class="back">
+        &larr; Back to Complaint Tracking
     </a>
 
-</div>
+</main>
+
+<footer>
+    CampusResolve &middot; Student Grievance Management System
+</footer>
+
+<script>
+    (function () {
+        const messageBox = document.querySelector(
+            'textarea[name="message"]'
+        );
+
+        const form = document.querySelector("form");
+        let isSubmitting = false;
+
+        if (form) {
+            form.addEventListener("submit", function () {
+                isSubmitting = true;
+            });
+        }
+
+        setInterval(function () {
+
+            // Do not refresh a hidden page.
+            if (document.visibilityState !== "visible") {
+                return;
+            }
+
+            // Do not refresh while submitting.
+            if (isSubmitting) {
+                return;
+            }
+
+            // Protect text currently being drafted.
+            if (
+                messageBox &&
+                (
+                    document.activeElement === messageBox ||
+                    messageBox.value.trim() !== ""
+                )
+            ) {
+                return;
+            }
+
+            // Reload to fetch the latest complaint information.
+            window.location.reload();
+
+        }, 15000);
+
+    })();
+</script>
 
 </body>
 </html>

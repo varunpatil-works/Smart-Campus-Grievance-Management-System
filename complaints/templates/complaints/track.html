@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,188 +8,254 @@
     <title>Track Complaint | CampusResolve</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fc;
             color: #172033;
         }
 
         header {
-            background: #153b70;
+            background: linear-gradient(120deg, #12377e, #2563c7);
             color: white;
-            text-align: center;
-            padding: 28px 16px;
+            padding: 22px;
         }
 
-        header h1 {
-            margin: 0 0 8px;
+        .header-inner {
+            max-width: 1050px;
+            margin: auto;
         }
 
-        header p {
-            margin: 0;
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .brand span { color: #bfdbfe; }
+
+        .tagline {
+            margin: 3px 0 0;
             color: #dbeafe;
+            font-size: 13px;
         }
 
-        .container {
-            max-width: 520px;
+        main {
+            max-width: 570px;
             margin: 45px auto;
-            padding: 30px;
+            padding: 0 17px;
+        }
+
+        .card {
             background: white;
+            border: 1px solid #dbe3ef;
             border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            box-shadow: 0 8px 28px rgba(20,45,90,.06);
         }
 
-        h2 {
-            color: #153b70;
-            margin-top: 0;
+        .eyebrow {
+            color: #1746a2;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        p {
-            line-height: 1.6;
+        h1 {
+            margin: 8px 0;
+            font-size: 28px;
         }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .field { margin-top: 21px; }
 
         label {
             display: block;
-            font-weight: bold;
-            margin-top: 20px;
             margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         input {
             width: 100%;
             padding: 13px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: 2px solid #60a5fa;
-        }
-
-        .notice {
-            background: #eff6ff;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 22px;
+            border-radius: 9px;
+            font: inherit;
             font-size: 14px;
         }
 
-        .send-btn {
-            width: 100%;
+        input:focus {
+            outline: none;
+            border-color: #1746a2;
+            box-shadow: 0 0 0 3px rgba(37,99,199,.13);
+        }
+
+        .hint {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .notice {
+            margin-top: 23px;
             padding: 14px;
-            margin-top: 25px;
-            background: #153b70;
+            border-radius: 9px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #244675;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .errors {
+            padding: 13px;
+            margin-top: 17px;
+            background: #fff1f0;
+            border: 1px solid #f3b5b0;
+            border-radius: 9px;
+            color: #912018;
+            font-size: 13px;
+        }
+
+        .errors ul {
+            margin: 5px 0 0;
+            padding-left: 20px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 23px;
+            padding: 15px;
+            border: 0;
+            border-radius: 9px;
+            background: #1746a2;
             color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
-            transition: background 0.3s ease;
         }
 
-        .send-btn:hover {
-            background: #2563eb;
-        }
+        button:hover { background: #12377e; }
 
-        .send-btn:disabled {
-            background: #94a3b8;
-            cursor: not-allowed;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #153b70;
+        .back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #1746a2;
             text-decoration: none;
+            font-size: 14px;
         }
 
-        a:hover {
-            text-decoration: underline;
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 12px;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px 15px;
-                padding: 22px;
-            }
+        @media (max-width: 550px) {
+            main { margin: 25px auto; }
+            .card { padding: 23px 18px; }
+            h1 { font-size: 24px; }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>CampusResolve</h1>
-        <p>Student Grievance Tracking Portal</p>
-    </header>
+<header>
+    <div class="header-inner">
+        <div class="brand">Campus<span>Voice</span></div>
+        <p class="tagline">Student Grievance Management Portal</p>
+    </div>
+</header>
 
-    <main class="container">
+<main>
+    <section class="card">
 
-        <h2>Track Your Complaint</h2>
+        <div class="eyebrow">Complaint services</div>
+        <h1>Track Your Complaint</h1>
 
-        <p>
-            Enter your complaint reference number and
-            registered email address.
+        <p class="description">
+            Enter the reference ID received after submitting
+            your complaint and the email address registered
+            with that complaint.
         </p>
 
         <form method="POST">
             {% csrf_token %}
 
-            {% if form.errors %}
-                <div class="notice" role="alert">
-                    {{ form.errors }}
+           {% if form.non_field_errors %}
+               <div class="errors" role="alert">
+                   {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
                 </div>
             {% endif %}
 
-            <label for="complaint_id">
-                Complaint ID
-            </label>
+            <div class="field">
+                <label for="{{ form.complaint_id.id_for_label }}">
+                    Complaint Reference ID
+                </label>
 
-            <input
-                type="text"
-                id="complaint_id"
-                name="complaint_id"
-                placeholder="Enter your complaint ID"
-                value="{{ form.complaint_id.value|default_if_none:'' }}"
-                required
-            >
+                {{ form.complaint_id }}
 
-            <label for="email">
-                Registered Email Address
-            </label>
+                {% if form.complaint_id.errors %}
+                    <div class="errors">
+                        {{ form.complaint_id.errors }}
+                    </div>
+                {% endif %}
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your registered email"
-                value="{{ form.email.value|default_if_none:'' }}"
-                required
-            >
-
-            <div class="notice">
-                <strong>Privacy protection:</strong>
-                Complaint tracking requires email verification
-                before private information can be displayed.
+                <p class="hint">
+                    Enter the complete reference ID shown on your
+                    submission confirmation page.
+                </p>
             </div>
 
-            <button type="submit" class="send-btn">
-                Send Verification Code
-            </button>
+            <div class="field">
+                <label for="{{ form.email.id_for_label }}">
+                    Registered Email Address
+                </label>
 
+                {{ form.email }}
+
+                {% if form.email.errors %}
+                    <div class="errors">
+                        {{ form.email.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="notice">
+                <strong>Secure verification</strong>
+                <br>
+                A verification code is required before complaint
+                details and conversation history can be accessed.
+            </div>
+
+            <button type="submit">
+                Request Verification Code
+            </button>
         </form>
 
-        <a href="{% url 'home' %}">
-            ← Return to Homepage
+        <a href="{% url 'home' %}" class="back">
+            &larr; Return to complaint submission
         </a>
 
-    </main>
+    </section>
+</main>
+
+<footer>
+    CampusResolve · Student Grievance Management System
+</footer>
 
 </body>
 </html>

@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CampusResolve | Student Grievance Portal</title>
 
     <style>
@@ -10,106 +12,276 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #1746a2;
+            --primary-dark: #12377e;
+            --background: #f4f7fc;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #dbe3ef;
+            --danger: #b42318;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #172033;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
         }
 
         header {
-            background: #153b70;
+            background: linear-gradient(120deg, #12377e, #2563c7);
             color: white;
-            padding: 28px 16px;
-            text-align: center;
+            padding: 25px 20px;
         }
 
-        header h1 {
-            margin: 0 0 10px;
-            font-size: 32px;
+        .header-inner {
+            max-width: 1050px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        header p {
-            margin: 0;
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #bfdbfe;
+        }
+
+        .header-tagline {
+            margin: 3px 0 0;
             color: #dbeafe;
+            font-size: 14px;
         }
 
-        .container {
-            max-width: 650px;
-            margin: 35px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        .header-label {
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 12px;
+            white-space: nowrap;
         }
 
-        h2 {
-            margin-top: 0;
-            color: #153b70;
+        .page {
+            max-width: 850px;
+            margin: 38px auto;
+            padding: 0 18px;
         }
 
         .intro {
-            color: #526071;
-            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 8px 0;
+            font-size: 31px;
+            line-height: 1.25;
+        }
+
+        .intro p {
+            color: var(--muted);
+            margin: 8px 0;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 28px rgba(20, 45, 90, 0.06);
+        }
+
+        .section-heading {
+            margin: 0 0 5px;
+            font-size: 19px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 20px;
+        }
+
+        .field {
+            margin-bottom: 19px;
         }
 
         label {
             display: block;
-            margin-top: 18px;
             margin-bottom: 7px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 14px;
         }
 
-        input, select, textarea {
+        .required {
+            color: var(--danger);
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--text);
             font: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input:focus, select:focus, textarea:focus {
-            outline: 2px solid #60a5fa;
-            border-color: #2563eb;
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 199, 0.13);
         }
 
         textarea {
-            min-height: 130px;
+            min-height: 145px;
             resize: vertical;
         }
 
-        .notice {
-            background: #eff6ff;
-            border-radius: 8px;
-            padding: 14px;
-            margin-top: 20px;
-            font-size: 14px;
-            line-height: 1.5;
+        input[type="file"] {
+            padding: 11px;
+            background: #f8faff;
         }
 
-        button {
+        .field-hint {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .field-errors {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .field-errors ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .error-summary {
+            padding: 13px 15px;
+            margin-bottom: 22px;
+            border: 1px solid #f3b5b0;
+            background: #fff5f4;
+            color: #912018;
+            border-radius: 9px;
+        }
+
+        .error-summary p {
+            margin: 0;
+        }
+
+        .notice {
+            display: flex;
+            gap: 12px;
+            padding: 15px;
+            margin-top: 24px;
+            background: #eff6ff;
+            border: 1px solid #d5e6ff;
+            border-radius: 10px;
+            color: #244675;
+            font-size: 13px;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .notice p {
+            margin: 0;
+        }
+
+        .development-notice {
+            margin-top: 15px;
+            padding: 12px 14px;
+            background: #fff8e8;
+            border: 1px solid #f4dfaa;
+            border-radius: 9px;
+            color: #78530b;
+            font-size: 13px;
+        }
+
+        .submit-button {
             width: 100%;
-            margin-top: 25px;
-            padding: 14px;
-            background: #153b70;
-            color: white;
+            margin-top: 24px;
+            padding: 15px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
             font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .submit-button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        .submit-button:active {
+            transform: scale(0.99);
         }
 
         footer {
             text-align: center;
-            padding: 20px;
-            color: #64748b;
-            font-size: 13px;
+            padding: 25px 15px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
-        @media (max-width: 700px) {
-            .container {
-                margin: 15px;
-                padding: 20px;
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 16px;
+            }
+
+            .header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .page {
+                margin: 25px auto;
+                padding: 0 13px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 21px 17px;
             }
         }
     </style>
@@ -118,83 +290,195 @@
 <body>
 
 <header>
-    <h1>CampusResolve</h1>
-    <p>Smart Campus Grievance Management System</p>
-</header>
-
-<main class="container">
-
-    <h2>Register a Complaint</h2>
-
-    <p class="intro">
-        Your voice matters. Help us improve our campus by
-        reporting issues that need attention.
-    </p>
-
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-
-        {% if form.errors %}
-            <div class="notice" role="alert">
-                <strong>Please correct these errors:</strong>
-                {{ form.errors }}
-            </div>
-        {% endif %}
-
-        <label for="{{ form.name.id_for_label }}">
-            Complainant Name *
-        </label>
-        {{ form.name }}
-
-        <label for="{{ form.email.id_for_label }}">
-            Email Address *
-        </label>
-        {{ form.email }}
-
-        <label for="{{ form.department.id_for_label }}">
-            Department *
-        </label>
-        {{ form.department }}
-
-        <label for="{{ form.category.id_for_label }}">
-            Complaint Category *
-        </label>
-        {{ form.category }}
-
-        <label for="{{ form.description.id_for_label }}">
-            Complaint Description *
-        </label>
-        {{ form.description }}
-
-        <label for="images">
-            Upload Supporting Images (Optional)
-        </label>
-        <input
-            type="file"
-            id="images"
-            name="images"
-            accept=".jpg,.jpeg,.png,.webp"
-            multiple
-        >
-
-        <p class="intro">
-            Maximum 3 images, 5 MB per image.
-        </p>
-
-        <div class="notice">
-            Development testing only. Do not submit real personal
-            information or sensitive complaints.
+    <div class="header-inner">
+        <div>
+            <div class="brand">Campus<span>Voice</span></div>
+            <p class="header-tagline">
+                Student Grievance Management Portal
+            </p>
         </div>
 
-        <button type="submit">
-            Submit Complaint
-        </button>
-    </form>
+        <div class="header-label">
+            Student Portal
+        </div>
+    </div>
+</header>
+
+<main class="page">
+
+    <section class="intro">
+        <div class="eyebrow">Your campus. Your voice.</div>
+
+        <h1>Register a Complaint</h1>
+
+        <p>
+            Report a campus-related concern through CampusResolve.
+            Your complaint will be routed to the relevant authority
+            for review and action.
+        </p>
+    </section>
+
+    <section class="form-card">
+
+        <h2 class="section-heading">Complaint Details</h2>
+
+        <p class="section-description">
+            Complete the fields below. Fields marked with
+            <span class="required">*</span> are required.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-summary" role="alert">
+                    <strong>There are some issues with your submission.</strong>
+                    <p>Please review the highlighted fields and try again.</p>
+                </div>
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                <div class="error-summary" role="alert">
+        {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+            <div class="field">
+                <label for="{{ form.name.id_for_label }}">
+                    Student Name <span class="required">*</span>
+                </label>
+
+                {{ form.name }}
+
+                {% if form.name.errors %}
+                    <div class="field-errors">
+                        {{ form.name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.email.id_for_label }}">
+                    College Email Address <span class="required">*</span>
+                </label>
+
+                {{ form.email }}
+
+                <p class="field-hint">
+                    Use an email address you can access for complaint verification.
+                </p>
+
+                {% if form.email.errors %}
+                    <div class="field-errors">
+                        {{ form.email.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.department.id_for_label }}">
+                    Department <span class="required">*</span>
+                </label>
+
+                {{ form.department }}
+
+                {% if form.department.errors %}
+                    <div class="field-errors">
+                        {{ form.department.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.category.id_for_label }}">
+                    Complaint Category <span class="required">*</span>
+                </label>
+
+                {{ form.category }}
+
+                {% if form.category.errors %}
+                    <div class="field-errors">
+                        {{ form.category.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.description.id_for_label }}">
+                    Describe Your Concern <span class="required">*</span>
+                </label>
+
+                {{ form.description }}
+
+                <p class="field-hint">
+                    Explain the issue clearly. Include relevant details
+                    such as the location and when it occurred.
+                </p>
+
+                {% if form.description.errors %}
+                    <div class="field-errors">
+                        {{ form.description.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="images">
+                    Supporting Images
+                    <span style="font-weight: normal; color: #64748b;">
+                        (Optional)
+                    </span>
+                </label>
+
+                <input
+                    type="file"
+                    id="images"
+                    name="images"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    multiple
+                >
+
+                <p class="field-hint">
+                    JPG, PNG or WebP. Maximum 3 images,
+                    5 MB per image.
+                </p>
+            </div>
+
+            <div class="notice">
+                <div aria-hidden="true">ℹ️</div>
+
+                <div>
+                    <strong>Privacy and responsible reporting</strong>
+                    <p>
+                        Complaint information should be accurate and
+                        relevant. Access is restricted through the
+                        portal's authorised workflows. Do not include
+                        passwords or unnecessary personal information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="development-notice">
+                <strong>Demonstration environment:</strong>
+                Use fictional student details and test information.
+                Do not submit real personal or sensitive complaints.
+            </div>
+
+            <button type="submit" class="submit-button">
+                Submit Complaint
+            </button>
+
+        </form>
+    </section>
 
 </main>
 
 <footer>
-    CampusResolve | Student Grievance Portal
+    CampusResolve · Student Grievance Management System
+    <br>
+    Built to make campus concerns easier to report and track.
 </footer>
 
 </body>

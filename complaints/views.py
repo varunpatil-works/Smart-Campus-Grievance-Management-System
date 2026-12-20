@@ -195,7 +195,7 @@ def home(request):
             if image.size > 5 * 1024 * 1024:
                 form.add_error(
                     None,
-                    "Each image must be smaller than 5 MB."
+                    "Each image must be 5 MB or smaller."
                 )
                 continue
 

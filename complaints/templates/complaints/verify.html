@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Verify Email | CampusResolve</title>
 
     <style>
@@ -12,103 +15,218 @@
 
         body {
             margin: 0;
+            min-height: 100vh;
             font-family: Arial, sans-serif;
             background: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #12345a;
+            color: white;
+            padding: 22px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        main {
+            flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            padding: 35px 16px;
         }
 
         .card {
+            width: 100%;
+            max-width: 440px;
             background: white;
-            padding: 35px;
-            border-radius: 16px;
-            width: 90%;
-            max-width: 450px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
         }
 
         h2 {
-            color: #153b70;
+            margin: 0 0 12px;
             text-align: center;
+            font-size: 23px;
         }
 
-        p {
-            text-align: center;
+        .description {
             color: #64748b;
+            text-align: center;
             line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 25px;
         }
 
         label {
             display: block;
-            font-weight: bold;
-            margin-top: 20px;
-            margin-bottom: 8px;
+            font-weight: 600;
+            margin-bottom: 9px;
         }
 
         input {
             width: 100%;
             padding: 14px;
-            font-size: 18px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 7px;
+            font-size: 20px;
+            letter-spacing: 7px;
             text-align: center;
-            letter-spacing: 4px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         button {
             width: 100%;
+            margin-top: 22px;
             padding: 14px;
-            margin-top: 25px;
-            background: #153b70;
+            background: #1d4ed8;
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
         }
 
         button:hover {
-            background: #0f2c54;
+            background: #1e40af;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 7px;
+            padding: 11px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .field-error {
+            color: #b91c1c;
+            font-size: 13px;
+            margin-top: 7px;
         }
 
         .back {
             display: block;
             text-align: center;
-            margin-top: 20px;
-            color: #153b70;
+            margin-top: 22px;
+            color: #1d4ed8;
             text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="card">
+<header>
+    <h1>CampusResolve</h1>
+    <p>Student Grievance Management System</p>
+</header>
 
-    <h2>Verify Your Email</h2>
+<main>
+    <section class="card">
 
-    <p>
-        Enter the six-digit verification code
-        sent to your registered email address.
-    </p>
+        <div class="icon">✉</div>
 
-    <form method="POST">
-        {% csrf_token %}
+        <h2>Verify Your Email</h2>
 
-        {{ form.as_p }}
+        <p class="description">
+            Enter the six-digit verification code associated
+            with your registered email address to access your complaint.
+        </p>
 
-        <button type="submit">
-            Verify Code
-        </button>
-    </form>
+        {% if form.non_field_errors %}
+            <div class="error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
 
-    <a href="{% url 'track_complaint' %}" class="back">
-        ← Back to Complaint Tracking
-    </a>
+        <form method="POST">
+            {% csrf_token %}
 
-</div>
+            <label for="{{ form.code.id_for_label }}">
+                Verification Code
+            </label>
+
+            {{ form.code }}
+
+            {% if form.code.errors %}
+                <div class="field-error">
+                    {% for error in form.code.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <button type="submit">
+                Verify and Continue
+            </button>
+        </form>
+
+        <a href="{% url 'track_complaint' %}" class="back">
+            &larr; Back to complaint tracking
+        </a>
+
+    </section>
+</main>
+
+<footer>
+    CampusResolve &middot; Student Grievance Management System
+</footer>
 
 </body>
 </html>
