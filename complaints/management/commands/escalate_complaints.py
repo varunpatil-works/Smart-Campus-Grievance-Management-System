@@ -51,6 +51,10 @@ class Command(BaseCommand):
             raise CommandError(
                 "Principal account is missing or incorrectly configured."
             )
+        if not principal.groups.filter(name="Principal").exists():
+            raise CommandError(
+                "Principal account must belong to the 'Principal' group."
+            )
 
         now = timezone.now()
 

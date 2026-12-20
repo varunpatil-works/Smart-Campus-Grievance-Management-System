@@ -5,3 +5,6 @@ db.sqlite3
 private_uploads/
 .env
 .vscode/
+logs/
+# Local backup files
+*.backup*

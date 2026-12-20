@@ -1,10 +1,12 @@
-from datetime import timedelta
+
 import uuid
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+from .storage.private import PrivateFileSystemStorage
 
 
 class Complaint(models.Model):
@@ -64,6 +66,7 @@ class Complaint(models.Model):
         choices=STATUS_CHOICES,
         default="pending"
     )
+
     assigned_to = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -114,8 +117,10 @@ class ComplaintImage(models.Model):
         related_name="images"
     )
 
+    # Private storage: public image URLs are disabled.
     image = models.ImageField(
-        upload_to="complaint_images/"
+        upload_to="complaint_images/",
+        storage=PrivateFileSystemStorage(),
     )
 
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -143,9 +148,7 @@ class ComplaintReply(models.Model):
 
     from_student = models.BooleanField(default=False)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["created_at"]
@@ -162,23 +165,15 @@ class ComplaintVerification(models.Model):
         related_name="verifications"
     )
 
-    code_hash = models.CharField(
-        max_length=128
-    )
+    code_hash = models.CharField(max_length=128)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     expires_at = models.DateTimeField()
 
-    attempts = models.PositiveIntegerField(
-        default=0
-    )
+    attempts = models.PositiveIntegerField(default=0)
 
-    is_verified = models.BooleanField(
-        default=False
-    )
+    is_verified = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-created_at"]

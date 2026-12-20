@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.urls import path
 
@@ -7,6 +8,7 @@ from complaints.views import (
     track_complaint,
     verify_complaint,
     complaint_status,
+    private_complaint_image,
 )
 
 urlpatterns = [
@@ -36,5 +38,11 @@ urlpatterns = [
         "status/",
         complaint_status,
         name="complaint_status",
+    ),
+
+    path(
+        "complaint-image/<int:image_id>/",
+        private_complaint_image,
+        name="private_complaint_image",
     ),
 ]
