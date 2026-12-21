@@ -242,6 +242,11 @@ EMAIL_HOST_PASSWORD = os.getenv(
     "",
 )
 
+# Prevent SMTP connections from waiting indefinitely.
+EMAIL_TIMEOUT = int(
+    os.getenv("EMAIL_TIMEOUT", "10")
+)
+
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
     "CampusResolve <vmp2114@gmail.com>",
