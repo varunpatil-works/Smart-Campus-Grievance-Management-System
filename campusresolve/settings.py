@@ -1,4 +1,3 @@
-
 """
 Django settings for campusresolve project.
 
@@ -8,6 +7,7 @@ Development and Render deployment configuration.
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 
 
@@ -26,15 +26,12 @@ load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
-# Local development defaults to True.
-# Set DJANGO_DEBUG=False on Render.
 DEBUG = os.getenv("DJANGO_DEBUG", "True").strip().lower() in (
     "true",
     "1",
     "yes",
 )
 
-# Comma-separated hostnames.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -44,7 +41,6 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Comma-separated trusted HTTPS origins.
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
@@ -61,7 +57,6 @@ CSRF_TRUSTED_ORIGINS = [
 
 if not DEBUG:
 
-    # Render handles HTTPS at its proxy.
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https",
@@ -77,7 +72,6 @@ if not DEBUG:
 
     X_FRAME_OPTIONS = "DENY"
 
-    # Keep HSTS disabled until HTTPS is confirmed.
     SECURE_HSTS_SECONDS = int(
         os.getenv("DJANGO_HSTS_SECONDS", "0")
     )
@@ -131,18 +125,32 @@ WSGI_APPLICATION = "campusresolve.wsgi.application"
 
 
 # --------------------------------------------------
-# DATABASE
+# DATABASE CONFIGURATION
 # --------------------------------------------------
 
-# Temporary SQLite configuration.
-# Supabase PostgreSQL integration will be configured separately.
+# Render: Supabase PostgreSQL through DATABASE_URL.
+# Local development: SQLite.
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+if DATABASE_URL:
+
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+
+else:
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # --------------------------------------------------
@@ -204,9 +212,6 @@ MEDIA_ROOT = BASE_DIR / "private_uploads"
 # EMAIL CONFIGURATION
 # --------------------------------------------------
 
-# Temporary console email backend.
-# Real email delivery must be configured separately.
-
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 DEFAULT_FROM_EMAIL = "CampusVoice <noreply@example.com>"
@@ -224,9 +229,6 @@ CAMPUS_AUTHORITY_USERS = {
     "transport": "transport_demo",
     "other": "grievance_officer_demo",
 }
-
-
-# Academic complaints are assigned to the relevant department HOD.
 
 CAMPUS_ACADEMIC_USERS = {
     "CSE": "cse_hod_demo",
