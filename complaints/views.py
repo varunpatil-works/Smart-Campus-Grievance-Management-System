@@ -356,13 +356,26 @@ def track_complaint(request):
                             "pending_verification_id"
                         ] = verification.pk
 
+                        return redirect("verify_complaint")
+
                 except Exception:
                     logger.exception(
                         "Complaint verification delivery failed."
                     )
 
-            # Same response whether or not the complaint exists.
-            return redirect("verify_complaint")
+            # Do not redirect to OTP verification unless
+            # a verification record was successfully created.
+            form.add_error(
+                None,
+                "We couldn't start verification right now. "
+                "Please check your details and try again shortly.",
+            )
+
+            return render(
+                request,
+                "complaints/track.html",
+                {"form": form},
+            )
 
     return render(
         request,
