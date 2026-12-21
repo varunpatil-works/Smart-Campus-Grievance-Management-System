@@ -1,18 +1,12 @@
 
-import hmac
 import logging
 import os
 from datetime import timedelta
 
 from django import forms
 from django.conf import settings
-from django.db import connection, transaction
-from django.http import (
-    FileResponse,
-    Http404,
-    HttpResponse,
-    HttpResponseForbidden,
-)
+from django.db import transaction
+from django.http import FileResponse, Http404
 from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
@@ -43,47 +37,6 @@ from .verification import generate_verification_code, verify_code
 
 
 logger = logging.getLogger(__name__)
-
-
-# --------------------------------------------------
-# TEMPORARY DATABASE CONNECTIVITY CHECK
-# --------------------------------------------------
-
-@never_cache
-@require_http_methods(["GET"])
-def database_connection_check(request):
-
-    token = request.headers.get("X-DB-Check-Token", "")
-    expected_token = settings.DB_CHECK_TOKEN
-
-    if not expected_token or not hmac.compare_digest(
-        token,
-        expected_token,
-    ):
-        return HttpResponseForbidden("Forbidden")
-
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT 1")
-            result = cursor.fetchone()
-
-        if result == (1,):
-            return HttpResponse(
-                "Database connection successful",
-                content_type="text/plain",
-            )
-
-    except Exception as exc:
-        logger.error(
-            "Database connectivity check failed: %s",
-            type(exc).__name__,
-        )
-
-    return HttpResponse(
-        "Database connection failed",
-        status=503,
-        content_type="text/plain",
-    )
 
 
 # Student verification session lifetime: 10 minutes.

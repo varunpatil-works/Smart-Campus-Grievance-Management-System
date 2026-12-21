@@ -9,7 +9,6 @@ from complaints.views import (
     verify_complaint,
     complaint_status,
     private_complaint_image,
-    database_connection_check,
 )
 
 urlpatterns = [
@@ -45,12 +44,5 @@ urlpatterns = [
         "complaint-image/<int:image_id>/",
         private_complaint_image,
         name="private_complaint_image",
-    ),
-
-    # Temporary endpoint for testing Render-to-Supabase connectivity
-    path(
-        "internal-db-check/",
-        database_connection_check,
-        name="database_connection_check",
     ),
 ]

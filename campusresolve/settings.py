@@ -123,8 +123,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "campusresolve.wsgi.application"
 
-DB_CHECK_TOKEN = os.getenv("DB_CHECK_TOKEN", "")
-
 # --------------------------------------------------
 # DATABASE CONFIGURATION
 # --------------------------------------------------
