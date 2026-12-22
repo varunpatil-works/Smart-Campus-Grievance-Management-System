@@ -1,9 +1,14 @@
+
+import json
+import os
 import secrets
 from datetime import timedelta
+from email.utils import parseaddr
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from django.core.mail import send_mail
 from django.db import transaction
 from django.utils import timezone
 
@@ -14,12 +19,73 @@ OTP_EXPIRY_MINUTES = 5
 MAX_ATTEMPTS = 5
 OTP_COOLDOWN_SECONDS = 60
 
+BREVO_API_URL = "https://api.brevo.com/v3/smtp/email"
+
+
+def send_otp_email(recipient, code):
+    api_key = os.environ.get("BREVO_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("BREVO_API_KEY is not configured.")
+
+    sender_email = parseaddr(settings.DEFAULT_FROM_EMAIL)[1]
+
+    if not sender_email:
+        raise RuntimeError(
+            "DEFAULT_FROM_EMAIL is not configured correctly."
+        )
+
+    payload = {
+        "sender": {
+            "name": "CampusResolve",
+            "email": sender_email,
+        },
+        "to": [{"email": recipient}],
+        "subject": "CampusResolve - Complaint Verification",
+        "textContent": (
+            f"Your verification code is: {code}\n\n"
+            f"This code expires in {OTP_EXPIRY_MINUTES} minutes.\n"
+            "Do not share this code with anyone."
+        ),
+    }
+
+    request = Request(
+        BREVO_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        method="POST",
+    )
+
+    try:
+        with urlopen(request, timeout=15) as response:
+            if response.status not in (200, 201, 202):
+                raise RuntimeError(
+                    f"Brevo returned unexpected status: {response.status}"
+                )
+
+    except HTTPError as error:
+        error_body = error.read().decode(
+            "utf-8", errors="replace"
+        )
+        raise RuntimeError(
+            f"Brevo API rejected the email request "
+            f"(HTTP {error.code}): {error_body}"
+        ) from error
+
+    except (URLError, TimeoutError) as error:
+        raise RuntimeError(
+            f"Could not connect to Brevo API: {error}"
+        ) from error
+
 
 def generate_verification_code(complaint):
     now = timezone.now()
 
     with transaction.atomic():
-        # Lock the complaint row to serialize OTP requests
         complaint.__class__.objects.select_for_update().get(
             pk=complaint.pk
         )
@@ -36,7 +102,6 @@ def generate_verification_code(complaint):
         ):
             return None
 
-        # Invalidate previous verification codes
         ComplaintVerification.objects.filter(
             complaint=complaint,
             is_verified=False,
@@ -55,17 +120,8 @@ def generate_verification_code(complaint):
         )
 
     try:
-        send_mail(
-            subject="CampusResolve - Complaint Verification",
-            message=(
-                f"Your verification code is: {code}\n\n"
-                f"This code expires in {OTP_EXPIRY_MINUTES} minutes.\n"
-                "Do not share this code."
-            ),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[complaint.email],
-            fail_silently=False,
-        )
+        send_otp_email(complaint.email, code)
+
     except Exception:
         verification.delete()
         raise
