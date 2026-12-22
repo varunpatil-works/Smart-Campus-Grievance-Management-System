@@ -1,3 +1,4 @@
+
 from django import forms
 
 from .models import Complaint
@@ -31,6 +32,7 @@ class ComplaintForm(forms.ModelForm):
 
 
 class ComplaintTrackingForm(forms.Form):
+
     complaint_id = forms.UUIDField(
         label="Complaint ID",
         widget=forms.TextInput(
@@ -53,6 +55,7 @@ class ComplaintTrackingForm(forms.Form):
 
 
 class ComplaintOTPForm(forms.Form):
+
     code = forms.CharField(
         label="Verification Code",
         min_length=6,
@@ -60,8 +63,12 @@ class ComplaintOTPForm(forms.Form):
         widget=forms.TextInput(
             attrs={
                 "placeholder": "Enter six-digit code",
+                "class": "form-control",
                 "inputmode": "numeric",
                 "autocomplete": "one-time-code",
+                "maxlength": "6",
+                "minlength": "6",
+                "pattern": "[0-9]{6}",
             }
         ),
     )
@@ -83,5 +90,9 @@ class StudentFollowUpForm(forms.Form):
         label="Your message",
         min_length=5,
         max_length=2000,
-        widget=forms.Textarea(attrs={"rows": 4}),
+        widget=forms.Textarea(
+            attrs={
+                "rows": 4,
+            }
+        ),
     )
