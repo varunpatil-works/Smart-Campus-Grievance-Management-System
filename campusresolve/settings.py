@@ -1,4 +1,3 @@
-
 """
 Django settings for campusresolve project.
 
@@ -97,6 +96,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -206,6 +206,17 @@ STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
+    },
+}
+
 MEDIA_ROOT = BASE_DIR / "private_uploads"
 
 
@@ -242,7 +253,6 @@ EMAIL_HOST_PASSWORD = os.getenv(
     "",
 )
 
-# Prevent SMTP connections from waiting indefinitely.
 EMAIL_TIMEOUT = int(
     os.getenv("EMAIL_TIMEOUT", "10")
 )
